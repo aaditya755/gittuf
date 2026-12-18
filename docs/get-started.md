@@ -31,9 +31,13 @@ well as for commits created while following this guide.
 > commands.
 > Instead, enter an empty passphrase when prompted.
 >
-> Windows PowerShell 5.1, the default shell on Windows, does not accept `&&`
+> In addition, Windows PowerShell 5.1, the default shell on Windows, does not accept `&&`
 > between commands. Run commands joined by `&&` in this guide one at a time, or
 > use PowerShell 7 or later.
+
+Besides SSH keys, gittuf also accepts a GPG key (`gpg:<fingerprint>`) or a
+[Sigstore] identity (`fulcio:<identity>::<issuer>`) for use with [gitsign].
+These can be used wherever a key is specified.
 
 ```bash
 mkdir gittuf-get-started && cd gittuf-get-started
@@ -88,9 +92,6 @@ a policy and add a rule protecting the `main` branch.
 gittuf policy add-person -k ../keys/policy --person-ID developer --public-key ../keys/developer.pub
 gittuf policy add-rule -k ../keys/policy --rule-name protect-main --rule-pattern git:refs/heads/main --authorize developer
 ```
-
-Note that `--public-key` also accepts a GPG key (`gpg:<fingerprint>`) or a
-[Sigstore] identity (`fulcio:<identity>::<issuer>`) for use with [gitsign].
 
 Next, _stage_ the policies into the policy-staging area. The policy-staging
 area is useful for sharing changes to policies that must not be used yet.
